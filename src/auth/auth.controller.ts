@@ -10,4 +10,11 @@ export class AuthController {
   async signup(@Body() authCredentialsDto: AuthCredentialsDto): Promise<void> {
     await this.authService.createUser(authCredentialsDto);
   }
+
+  @Post('/signin')
+  async signIn(
+    @Body() authCredentialsDto: AuthCredentialsDto,
+  ): Promise<{ accessToken: string }> {
+    return await this.authService.signIn(authCredentialsDto);
+  }
 }
